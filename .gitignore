@@ -1,0 +1,24 @@
+# Dependências de Node.js (Ambientes locais)
+**/node_modules/
+
+# Variáveis de ambiente e credenciais secretas
+**/.env
+**/.env.*
+!**/.env.example
+
+# Arquivos de Build e Produção (Gerados automaticamente)
+**/dist/
+**/build/
+**/.cache/
+
+# Arquivos de log e relatórios de erro
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/.pnpm-debug.log*
+
+# Arquivos do sistema operacional / Editores de código
+.DS_Store
+Thumbs.db
+**/.vscode/
+**/.idea/
