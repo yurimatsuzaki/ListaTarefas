@@ -1,4 +1,4 @@
-const URL = import.meta.env.VITE_API_URL || "/api";
+const URL = import.meta.env.VITE_API_URL;
 
 export async function getTasks() {
     const response  = await fetch(`${URL}/`);
@@ -31,5 +31,6 @@ export async function deleteTasks(id) {
         method:"DELETE", 
     });
     if (!response.ok) throw new Error("Erro ao deletar tarefa");
+    
     return response.json();
 }

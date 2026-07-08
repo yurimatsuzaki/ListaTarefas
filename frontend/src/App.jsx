@@ -63,7 +63,7 @@ function App() {
   }
 
   async function handleDeleteTask(id) {
-    if (!confirm("Tem certeza que deseja deletar esta tarefa?")) return;
+    if (!window.confirm("Tem certeza que deseja deletar esta tarefa?")) return;
     try {
       await deleteTasks(id);
       setTasks(tasks.filter((t) => t.id !== id));

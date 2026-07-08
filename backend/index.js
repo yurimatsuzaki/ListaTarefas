@@ -62,21 +62,23 @@ app.put('/tasks/:id', async (req, res) => {
 app.delete('/tasks/:id', async (req, res) => {
     const { id } = req.params;
     try {
-        const query = 'DELETE FROM tasks WHERE id = $1 RETURNING *;'
+        const query = 'DELETE FROM tasks WHERE id = $1 RETURNING *;';
         const resultado = await pool.query(query, [id]);
 
         if(resultado.rows.length === 0){
-            return res.status(404).send('Tarefa não encontrada para exclusão.');
+            return res.status(404).json({ erro: 'Tarefa não encontrada para exclusão.' });
         }
 
-        res.send(`Tarefa com o ID ${id} foi deletada com sucesso!`);
+        res.json({ 
+            mensagem: `Tarefa com o ID ${id} foi deletada com sucesso!`,
+            tarefaDeletada: resultado.rows[0]
+        });
     }
     catch(erro){
         console.error(erro);
-        res.status(500).send('Erro ao atualizar tarefa');
+        res.status(500).json({ erro: 'Erro ao deletar tarefa' });
     }
 });
-
 
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
